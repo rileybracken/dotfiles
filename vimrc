@@ -22,7 +22,6 @@ Plugin 'ntpeters/vim-better-whitespace'
 Plugin 'tommcdo/vim-exchange'
 Plugin 'ctrlpvim/ctrlp.vim'
 Plugin 'gfontenot/vim-xcode'
-Plugin 'SirVer/ultisnips'
 Plugin 'dense-analysis/ale'
 
 " Syntax
@@ -33,6 +32,8 @@ Plugin 'leafgarland/typescript-vim'
 Plugin 'peitalin/vim-jsx-typescript'
 Plugin 'jparise/vim-graphql'
 Plugin 'pantharshit00/vim-prisma'
+Plugin 'godlygeek/tabular'
+Plugin 'preservim/vim-markdown'
 
 " Colorschemes
 Plugin 'joshdick/onedark.vim'
@@ -115,9 +116,6 @@ augroup END
 "====================
 let g:SuperTabDefaultCompletionType    = '<C-n>'
 let g:SuperTabCrMapping                = 0
-let g:UltiSnipsExpandTrigger           = '<tab>'
-let g:UltiSnipsJumpForwardTrigger      = '<tab>'
-let g:UltiSnipsJumpBackwardTrigger     = '<s-tab>'
 let g:ycm_key_list_select_completion   = ['<C-j>', '<C-n>', '<Down>']
 let g:ycm_key_list_previous_completion = ['<C-k>', '<C-p>', '<Up>']
 :command! -nargs=1 -range SuperRetab <line1>,<line2>s/\v%(^ *)@<= {<args>}/\t/g
@@ -201,7 +199,6 @@ map <C-L> <C-W>L
 map <C-c> "*y
 
 set wildignore+=*/_bundle/*
-
 set statusline+=%#warningmsg#
 set statusline+=%*
 
@@ -245,6 +242,10 @@ let g:ctrlp_cmd = 'CtrlP'
 let g:ctrlp_working_path_mode = 'ra'
 let g:ctrlp_switch_buffer = 'et'
 let g:ctrlp_user_command = ['.git', 'cd %s && git ls-files -co --exclude-standard']
+let g:ctrlp_custom_ignore = {
+  \ 'dir': '\v(^|[\/])(node_modules|target|dist|\.git|\.svn)($|[\/])',
+  \ 'file': '\v\.(swp|ico)$',
+  \ }
 
 "====================
 " ALE
@@ -266,9 +267,35 @@ let g:ale_python_auto_pipenv = 1
 let g:ale_python_pylint_auto_pipenv = 1
 
 "====================
-" Ultisnips
+" MARKDOWN
 "====================
-let g:UltiSnipsExpandTrigger="<tab>"
-let g:UltiSnipsJumpForwardTrigger="<c-b>"
-let g:UltiSnipsJumpBackwardTrigger="<c-z>"
-let g:UltiSnipsEditSplit="vertical"
+let g:polyglot_disabled = ['markdown']
+" Enable folding.
+let g:vim_markdown_folding_disabled = 0
+
+" Fold heading in with the contents.
+let g:vim_markdown_folding_style_pythonic = 1
+
+" Don't use the shipped key bindings.
+let g:vim_markdown_no_default_key_mappings = 1
+
+" Autoshrink TOCs.
+let g:vim_markdown_toc_autofit = 1
+
+" Indentation for new lists. We don't insert bullets as it doesn't play
+" nicely with `gq` formatting. It relies on a hack of treating bullets
+" as comment characters.
+" See https://github.com/plasticboy/vim-markdown/issues/232
+let g:vim_markdown_new_list_item_indent = 0
+let g:vim_markdown_auto_insert_bullets = 0
+
+" Filetype names and aliases for fenced code blocks.
+let g:vim_markdown_fenced_languages = ['php', 'py=python', 'js=javascript', 'bash=sh', 'viml=vim']
+
+" Highlight front matter (useful for Hugo posts).
+let g:vim_markdown_toml_frontmatter = 1
+let g:vim_markdown_json_frontmatter = 1
+let g:vim_markdown_frontmatter = 1
+
+" Format strike-through text (wrapped in `~~`).
+let g:vim_markdown_strikethrough = 1

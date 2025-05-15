@@ -1,5 +1,11 @@
 # Riley Bracken's dot files
 
+* [Pre-Install](#pre-install)
+* [Set up Github](#set-up-github)
+* [Installation](#installation)
+* [Post-Install](#post-install)
+* [iTerm configuration](#iterm-configuration)
+  * [Preferences](#preferences)
 These are config files to set up a system the way I like it.
 
 ## Pre-Install
@@ -37,7 +43,7 @@ Clone the repository
 ```
 $ mkdir ~/Code
 $ cd ~/Code
-$ git@github.com:rileybracken/dotfiles.git
+$ git clone git@github.com:rileybracken/dotfiles.git
 ```
 
 cd into the directory
