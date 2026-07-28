@@ -217,7 +217,34 @@ nnoremap <C-l> <C-w>l
 "====================
 " Search
 "====================
-set grepprg=ag
+" Use ag (The Silver Searcher) with proper ignoring of node_modules
+if executable('ag')
+  " Use ag for grep with proper ignore patterns for node_modules at any depth
+  let g:ag_prg = "ag --vimgrep --ignore=\"*/node_modules/*\" --ignore=\"node_modules/\""
+  set grepprg=ag\ --vimgrep\ --ignore=\"*/node_modules/*\"\ --ignore=\"node_modules/\"\ --ignore-dir=\"node_modules\"
+  set grepformat=%f:%l:%c:%m,%f:%l:%m
+  
+  " Define a custom search command
+  command! -nargs=+ -complete=file -bar Ag silent! grep! <args>|cwindow|redraw!
+  
+  " Map a key for easier searching
+  nnoremap <leader>g :Ag<space>
+elseif executable('rg')
+  " Fallback to ripgrep if ag is not available
+  set grepprg=rg\ --vimgrep\ --no-heading\ --glob=\"!*/node_modules/*\"\ --glob=\"!node_modules/*\"
+  set grepformat=%f:%l:%c:%m
+  
+  " Define a custom search command
+  command! -nargs=+ -complete=file -bar Rg silent! grep! <args>|cwindow|redraw!
+  
+  " Map a key for easier searching
+  nnoremap <leader>g :Rg<space>
+endif
+
+" Create an .agignore file in your home directory if it doesn't exist
+if executable('ag') && !filereadable(expand('~/.agignore'))
+  call system('echo "node_modules/" > ~/.agignore')
+endif
 
 "====================
 " NerdCommenter
@@ -246,6 +273,15 @@ let g:ctrlp_custom_ignore = {
   \ 'dir': '\v(^|[\/])(node_modules|target|dist|\.git|\.svn)($|[\/])',
   \ 'file': '\v\.(swp|ico)$',
   \ }
+
+" If git command fails, use these fallback commands
+if executable('rg')
+  let g:ctrlp_user_command += ['rg --files --no-messages --hidden --follow --glob "!*/node_modules/*" --glob "!.git/*" %s']
+elseif executable('fd')
+  let g:ctrlp_user_command += ['fd --type f --color never --exclude "*/node_modules/*" . %s']
+else
+  let g:ctrlp_user_command += ['find %s -type f -not -path "*/node_modules/*" -not -path "*/\.*"']
+endif
 
 "====================
 " ALE
