@@ -1,77 +1,133 @@
 # Riley Bracken's dot files
 
+These are config files to set up a system the way I like it.
+
 * [Pre-Install](#pre-install)
-* [Set up Github](#set-up-github)
+* [Set up GitHub](#set-up-github)
 * [Installation](#installation)
 * [Post-Install](#post-install)
 * [iTerm configuration](#iterm-configuration)
-  * [Preferences](#preferences)
-These are config files to set up a system the way I like it.
+  * [Loading settings and data](#loading-settings-and-data)
+  * [Updating the export](#updating-the-export)
+
+Follow the steps in order. The installers in Pre-Install write
+to `~/.zshrc`, so run them all before `rake install` links
+`~/.zshrc` to this repo. If an installer runs afterwards, it
+edits the repo's `zshrc` instead and leaves an uncommitted change.
 
 ## Pre-Install
-Install Iterm. https://www.iterm2.com/
-
-Open the gitconfig file and change lines 2 and 3 (name and email).
-
-Setup the laptop with Thoughtbot's open source tool:
-https://github.com/thoughtbot/laptop
-
-Setup oh-my-zsh:
-
+Set up the laptop with [Thoughtbot's laptop script](https://github.com/thoughtbot/laptop).
+It installs Homebrew, the Xcode command line tools (which include
+git) and common development tools:
 ```
-sh -c "$(curl -fsSL https://raw.githubusercontent.com/robbyrussell/oh-my-zsh/master/tools/install.sh)"
+$ curl --remote-name https://raw.githubusercontent.com/thoughtbot/laptop/main/mac
+$ sh mac 2>&1 | tee ~/laptop.log
 ```
 
-Setup rbenv & [nvm](https://github.com/nvm-sh/nvm):
+Install iTerm and the GitHub CLI:
 ```
-$ brew install rbenv
-$ curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.37.0/install.sh | bash
-```
-
-Setup Vundle:
-
-```
-$ git clone https://github.com/VundleVim/Vundle.vim.git ~/.vim/bundle/Vundle.vim
+$ brew install --cask iterm2
+$ brew install gh
 ```
 
-## Set up Github
-1. [Generate a SSH key.](https://docs.github.com/en/free-pro-team@latest/github/authenticating-to-github/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent)
-2. [Add the SSH key to your account](https://docs.github.com/en/free-pro-team@latest/github/authenticating-to-github/adding-a-new-ssh-key-to-your-github-account)
+Install [Oh My Zsh](https://ohmyz.sh). `RUNZSH=no` stops it from
+starting a new shell when it finishes, and `KEEP_ZSHRC=yes` stops it
+from replacing `~/.zshrc`:
+```
+$ RUNZSH=no KEEP_ZSHRC=yes sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+```
+
+Install [nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+using the install command from its README, which is pinned to the
+current release. Put `PROFILE=/dev/null` in front of `bash` so it
+doesn't edit `~/.zshrc`; this repo's `zshrc` already loads nvm:
+```
+$ curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/<version>/install.sh | PROFILE=/dev/null bash
+```
+
+Install [Claude Code](https://code.claude.com). It installs to
+`~/.local/bin`, which this repo's `zshrc` adds to `PATH`:
+```
+$ curl -fsSL https://claude.ai/install.sh | bash
+```
+
+## Set up GitHub
+Log in with the GitHub CLI. Choose SSH as the protocol, and let it
+generate a new SSH key and add it to your GitHub account:
+```
+$ gh auth login
+```
 
 ## Installation
-Clone the repository
+Clone the repository:
 ```
-$ mkdir ~/Code
+$ mkdir -p ~/Code
 $ cd ~/Code
 $ git clone git@github.com:rileybracken/dotfiles.git
-```
-
-cd into the directory
-```
 $ cd ~/Code/dotfiles
 ```
 
-Install the dotfiles, this will symlink the dotfiles
-repository to the root.
+Install the dotfiles. This links each file listed in
+`DOTFILES` at the top of the `Rakefile` into your home
+directory as `~/.<name>`. Existing links are replaced, and
+existing files or folders are kept as `~/.<name>.backup-<timestamp>`.
 ```
 $ rake install
 ```
 
+The first time, it also asks for your git name and email and saves
+them in `~/.gitconfig.local`. That file isn't tracked, so each
+machine can use its own (for example a work email). The shared
+`gitconfig` includes it.
+
+Open a new terminal tab so the new `~/.zshrc` is loaded.
+
+To add a new dotfile, add it to `DOTFILES` and run
+`rake install` again.
+
+To remove old links into this repo that are no longer in
+`DOTFILES`, run:
+```
+$ rake clean
+```
+
 ## Post-Install
 
-Install Vundle plugins Run `:BundleInstall` in vim.
+Set up Vundle. Do this after `rake install`, because
+`~/.vim` is a link to the repo's `vim` folder and the
+plugins live in `vim/bundle` (ignored by git):
+```
+$ git clone https://github.com/VundleVim/Vundle.vim.git ~/.vim/bundle/Vundle.vim
+```
+
+Install the Vundle plugins by running `:BundleInstall` in vim.
 
 ## iTerm configuration
-Import the `iterm.json` file in `~/Code/dotfiles/iterm.json`
-by going to `profiles > other actions (bottom left)` then
-set that imported profile as your default.
+All iTerm settings, profiles and app data are kept in
+`iTerm2_settings.itermexport`, a full export made with iTerm's
+"Export All Settings and Data" feature.
 
-### Preferences
-![appearance general settings](https://github.com/rileybracken/dotfiles/blob/master/screenshots/appearance-general-settings.png?raw=true)
-![appearance windows settings](https://github.com/rileybracken/dotfiles/blob/master/screenshots/appearance-windows-settings.png?raw=true)
-![appearance tabs settings](https://github.com/rileybracken/dotfiles/blob/master/screenshots/appearance-tabs-settings.png?raw=true)
-![appearance panes settings](https://github.com/rileybracken/dotfiles/blob/master/screenshots/appearance-panes-settings.png?raw=true)
-![appearance dimming settings](https://github.com/rileybracken/dotfiles/blob/master/screenshots/appearance-dimming-settings.png?raw=true)
-![general closing settings](https://github.com/rileybracken/dotfiles/blob/master/screenshots/general-closing-settings.png?raw=true)
-![keys hotkeys settings](https://github.com/rileybracken/dotfiles/blob/master/screenshots/keys-hotkey-settings.png?raw=true)
+### Loading settings and data
+1. Open iTerm and go to `Settings > General > Settings`.
+2. Click `Import All Settings and Data…` and choose
+   `~/Code/dotfiles/iTerm2_settings.itermexport`.
+3. Quit and reopen iTerm to finish applying the settings.
 
+Importing replaces your current iTerm settings, so export
+your own first if you want to keep them.
+
+To load only the profile (colors, font, keys) and leave the
+other settings alone, import `iterm.json` instead from
+`Settings > Profiles > Other Actions… (bottom left) > Import JSON Profiles…`,
+then set that profile as the default.
+
+### Updating the export
+After changing iTerm settings, save a new export over the old one:
+
+1. Go to `Settings > General > Settings`.
+2. Click `Export All Settings and Data…` and save it as
+   `~/Code/dotfiles/iTerm2_settings.itermexport`.
+3. Commit the updated file.
+
+The export is a compressed archive, so `git diff` can't show
+what changed. Write the changes in the commit message.

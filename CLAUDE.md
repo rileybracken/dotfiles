@@ -11,7 +11,7 @@ This repository contains dotfiles for setting up a developer environment on macO
 - Git
 - iTerm2 configuration
 
-The dotfiles are designed to be installed via a Rake task that creates symlinks from the repository files to the appropriate locations in the user's home directory.
+The dotfiles are designed to be installed via a Rake task that creates symlinks from the repository files to the appropriate locations in the user's home directory. Only the files listed in `DOTFILES` at the top of the `Rakefile` are linked (as `~/.<name>`); add new dotfiles there. `rake clean` removes stale links into the repo.
 
 ## Key Commands
 
@@ -76,7 +76,8 @@ vim
 
 - Uses main as default branch
 - Includes useful aliases and color settings
-- Configured with global gitignore file
+- Configured with global gitignore file (`~/.gitignore_global`)
+- Name and email live in the untracked `~/.gitconfig.local` (created by `rake install`), included from `gitconfig`; never put personal or work identity in the tracked file
 
 ### Tmux Configuration 
 

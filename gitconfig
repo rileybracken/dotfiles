@@ -1,6 +1,3 @@
-[user]
-	name = Riley Bracken
-	email = rbracken@traeger.com
 [alias]
 	co = checkout
 [color]
@@ -8,15 +5,18 @@
 	status = auto
 	branch = auto
 [core]
-	excludesfile = <%= ENV['HOME'] %>/.gitignore
+	excludesfile = ~/.gitignore_global
 	autocrlf = input
 	editor = vim --noplugin
 [apply]
 	whitespace = nowarn
 [format]
 	pretty = %C(yellow)%h%Creset %s %C(red)(%an, %cr)%Creset
-[github]
-	user = <%= print("GitHub Username: "); STDOUT.flush; STDIN.gets.chomp %>
-	token = <%= print("GitHub API Token: "); STDOUT.flush; STDIN.gets.chomp %>
 [init]
 	defaultBranch = main
+
+# Name, email and anything else specific to this machine live in
+# ~/.gitconfig.local, which is not tracked. `rake install` creates it.
+# It is included last so its settings win.
+[include]
+	path = ~/.gitconfig.local

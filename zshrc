@@ -9,10 +9,9 @@ source $ZSH/oh-my-zsh.sh
 # Aliases
 alias tlog='tail -f log/development.log'
 alias wmip='ipconfig getifaddr en0'
-alias tmux="TERM=screen-256color-bce tmux"
 
 # Homebrew
- eval "$(/opt/homebrew/bin/brew shellenv)"
+eval "$(/opt/homebrew/bin/brew shellenv)"
 
 # NVM
 export NVM_DIR="$([ -z "${XDG_CONFIG_HOME-}" ] && printf %s "${HOME}/.nvm" || printf %s "${XDG_CONFIG_HOME}/nvm")"
@@ -38,6 +37,6 @@ load-nvmrc() {
 }
 add-zsh-hook chpwd load-nvmrc
 load-nvmrc
-export PATH="/opt/homebrew/opt/openjdk/bin:$PATH"
+
+# Claude Code and other user-installed tools
 export PATH="$HOME/.local/bin:$PATH"
-export PATH=~/.npm-global/bin:$PATH
