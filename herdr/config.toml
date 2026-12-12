@@ -1,0 +1,14 @@
+# Herdr config, linked to ~/.config/herdr/config.toml by `rake install`.
+# Only settings that differ from the defaults are listed here.
+# See all defaults with `herdr --default-config`.
+# Apply changes to a running server with `herdr server reload-config`.
+
+# Written by Herdr when first-run setup finishes.
+onboarding = false
+
+[keys]
+# Match tmux.conf.
+prefix = "ctrl+a"
+# Add % for side-by-side splits, like tmux. If % isn't accepted as a
+# key name, replace it with the named key from the Herdr keyboard docs.
+split_vertical = ["prefix+v", "prefix+%"]

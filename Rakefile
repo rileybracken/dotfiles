@@ -1,16 +1,18 @@
 require 'rake'
 require 'fileutils'
 
-# Files and folders that get linked into the home directory as ~/.<name>.
+# Repo path => where it is linked, relative to the home directory.
 # Anything not listed here stays in the repo only.
-DOTFILES = %w[
-  gitconfig
-  gitignore_global
-  tmux.conf
-  vim
-  vimrc
-  zshrc
-].freeze
+DOTFILES = {
+  'gitconfig'         => '.gitconfig',
+  'gitignore_global'  => '.gitignore_global',
+  'tmux.conf'         => '.tmux.conf',
+  'vim'               => '.vim',
+  'vimrc'             => '.vimrc',
+  'zshrc'             => '.zshrc',
+  # Link only the file: ~/.config/herdr also holds sockets, logs and sessions.
+  'herdr/config.toml' => '.config/herdr/config.toml',
+}.freeze
 
 REPO = File.expand_path(__dir__)
 
@@ -18,18 +20,19 @@ desc "link the dot files into the user's home directory"
 task :install do
   replace_all = false
 
-  DOTFILES.each do |file|
+  DOTFILES.each do |file, home_path|
     source = File.join(REPO, file)
-    target = File.join(Dir.home, ".#{file}")
+    target = File.join(Dir.home, home_path)
+    name = "~/#{home_path}"
 
     if File.symlink?(target) && File.readlink(target) == source
-      puts "~/.#{file} is already linked"
+      puts "#{name} is already linked"
       next
     end
 
     if File.exist?(target) || File.symlink?(target)
       unless replace_all
-        print "overwrite ~/.#{file}? [ynaq] "
+        print "overwrite #{name}? [ynaq] "
         case $stdin.gets.to_s.chomp
         when 'a'
           replace_all = true
@@ -38,13 +41,14 @@ task :install do
         when 'q'
           exit
         else
-          puts "skipping ~/.#{file}"
+          puts "skipping #{name}"
           next
         end
       end
       move_aside(target)
     end
 
+    FileUtils.mkdir_p(File.dirname(target))
     link_file(source, target)
   end
 
@@ -74,16 +78,18 @@ end
 
 desc "remove links in the home directory that point into this repo but aren't in DOTFILES"
 task :clean do
-  keep = DOTFILES.map { |file| File.join(Dir.home, ".#{file}") }
+  keep = DOTFILES.values.map { |home_path| File.join(Dir.home, home_path) }
+  candidates = Dir.glob(File.join(Dir.home, '.*')) +
+               keep.map { |path| File.dirname(path) }.uniq.flat_map { |dir| Dir.glob(File.join(dir, '*')) }
 
-  Dir.glob(File.join(Dir.home, '.*')).each do |path|
+  candidates.uniq.each do |path|
     next unless File.symlink?(path)
     next if keep.include?(path)
 
     dest = File.readlink(path)
     next unless dest == REPO || dest.start_with?("#{REPO}/")
 
-    puts "removing ~/#{File.basename(path)} -> #{dest}"
+    puts "removing #{path.sub(Dir.home, '~')} -> #{dest}"
     File.delete(path)
   end
 end

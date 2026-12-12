@@ -8,10 +8,11 @@ This repository contains dotfiles for setting up a developer environment on macO
 - Zsh (with Oh My Zsh)
 - Vim (with Vundle plugin manager)
 - Tmux
+- Herdr (terminal workspace manager for AI coding agents)
 - Git
 - iTerm2 configuration
 
-The dotfiles are designed to be installed via a Rake task that creates symlinks from the repository files to the appropriate locations in the user's home directory. Only the files listed in `DOTFILES` at the top of the `Rakefile` are linked (as `~/.<name>`); add new dotfiles there. `rake clean` removes stale links into the repo.
+The dotfiles are designed to be installed via a Rake task that creates symlinks from the repository files to the appropriate locations in the user's home directory. Only the files listed in `DOTFILES` at the top of the `Rakefile` are linked; it maps each repo path to its home-relative target (e.g. `zshrc` => `.zshrc`, `herdr/config.toml` => `.config/herdr/config.toml`). Add new dotfiles there. For tools that keep runtime state next to their config (Herdr, Claude), link only the config file, never the folder. `rake clean` removes stale links into the repo.
 
 ## Key Commands
 
@@ -54,6 +55,15 @@ vim
 - `Ctrl+a` is the prefix (instead of default `Ctrl+b`)
 - `Ctrl+a r` - Reload tmux configuration
 - `Ctrl+a H/J/K/L` - Resize panes
+
+### Herdr Commands
+
+- `Ctrl+a` is the prefix (same as tmux)
+- `Ctrl+a v` or `Ctrl+a %` - Split side by side; `Ctrl+a -` - Split top and bottom
+- `Ctrl+a h/j/k/l` - Move focus; `Ctrl+a H/J/K/L` - Swap panes
+- `Ctrl+a q` - Detach; `Ctrl+a ?` - Show all bindings
+- `herdr server reload-config` - Apply changes to `herdr/config.toml`
+- `herdr --default-config` - Print every setting and its default
 
 ## Configuration Details
 
