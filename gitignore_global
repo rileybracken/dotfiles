@@ -37,3 +37,8 @@ ehthumbs.db
 Thumbs.db
 .ruby-verson
 .pypirc
+
+# Agent teams #
+###############
+# Run folders for agents working together (see the agent-team Claude skill)
+.agent-team/

@@ -114,6 +114,14 @@ Install Herdr's Claude Code integration:
 $ herdr integration install claude
 ```
 
+`rake install` also links two Claude Code skills from `claude/skills`:
+- `herdr` loads Herdr's own agent guide (`herdr --skill`) live from the
+  installed binary each time it runs, so it stays current after
+  `herdr update` with nothing to regenerate.
+- `agent-team` is the playbook for running several agents in Herdr
+  panes and moderating them. Agents share files in `.agent-team/` at
+  the project root, which `gitignore_global` ignores in every repo.
+
 ## iTerm configuration
 All iTerm settings, profiles and app data are kept in
 `iTerm2_settings.itermexport`, a full export made with iTerm's

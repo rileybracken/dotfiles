@@ -12,6 +12,9 @@ DOTFILES = {
   'zshrc'             => '.zshrc',
   # Link only the file: ~/.config/herdr also holds sockets, logs and sessions.
   'herdr/config.toml' => '.config/herdr/config.toml',
+  # Link only the skill files: ~/.claude also holds sessions, settings and other skills.
+  'claude/skills/herdr/SKILL.md'      => '.claude/skills/herdr/SKILL.md',
+  'claude/skills/agent-team/SKILL.md' => '.claude/skills/agent-team/SKILL.md',
 }.freeze
 
 REPO = File.expand_path(__dir__)
