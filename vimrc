@@ -34,6 +34,7 @@ Plugin 'jparise/vim-graphql'
 Plugin 'pantharshit00/vim-prisma'
 Plugin 'godlygeek/tabular'
 Plugin 'preservim/vim-markdown'
+Plugin 'Yggdroot/indentLine'
 
 " Colorschemes
 Plugin 'joshdick/onedark.vim'
@@ -223,20 +224,20 @@ if executable('ag')
   let g:ag_prg = "ag --vimgrep --ignore=\"*/node_modules/*\" --ignore=\"node_modules/\""
   set grepprg=ag\ --vimgrep\ --ignore=\"*/node_modules/*\"\ --ignore=\"node_modules/\"\ --ignore-dir=\"node_modules\"
   set grepformat=%f:%l:%c:%m,%f:%l:%m
-  
+
   " Define a custom search command
   command! -nargs=+ -complete=file -bar Ag silent! grep! <args>|cwindow|redraw!
-  
+
   " Map a key for easier searching
   nnoremap <leader>g :Ag<space>
 elseif executable('rg')
   " Fallback to ripgrep if ag is not available
   set grepprg=rg\ --vimgrep\ --no-heading\ --glob=\"!*/node_modules/*\"\ --glob=\"!node_modules/*\"
   set grepformat=%f:%l:%c:%m
-  
+
   " Define a custom search command
   command! -nargs=+ -complete=file -bar Rg silent! grep! <args>|cwindow|redraw!
-  
+
   " Map a key for easier searching
   nnoremap <leader>g :Rg<space>
 endif
