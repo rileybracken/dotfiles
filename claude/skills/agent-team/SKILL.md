@@ -1,6 +1,6 @@
 ---
 name: agent-team
-description: "Run and moderate a team of coding agents in Herdr panes: start several agents side by side, give each a task, have them review each other's work, and merge the results. Use when the user asks for multiple agents in Herdr to work on, discuss, or cross-check something together. Load the herdr skill too for command syntax."
+description: "Run and moderate a team of coding agents in Herdr panes: start several agents side by side, give each a task, have them review each other's work, and merge the results. Use when the user asks for multiple agents in Herdr to work on, discuss, or cross-check something together. Prefer subagents or the org's review agents unless the user wants to watch or steer agents live, or wants agents from other vendors. Load the herdr skill too for command syntax."
 ---
 # Running an agent team in Herdr
 
