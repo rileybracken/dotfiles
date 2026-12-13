@@ -12,3 +12,10 @@ prefix = "ctrl+a"
 # Add % for side-by-side splits, like tmux. If % isn't accepted as a
 # key name, replace it with the named key from the Herdr keyboard docs.
 split_vertical = ["prefix+v", "prefix+%"]
+
+[ui.toast]
+delivery = "herdr"
+
+[theme]
+name = "one-dark"
+auto_switch = false
