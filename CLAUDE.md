@@ -12,7 +12,7 @@ This repository contains dotfiles for setting up a developer environment on macO
 - Git
 - iTerm2 configuration
 
-The dotfiles are designed to be installed via a Rake task that creates symlinks from the repository files to the appropriate locations in the user's home directory. Only the files listed in `DOTFILES` at the top of the `Rakefile` are linked; it maps each repo path to its home-relative target (e.g. `zshrc` => `.zshrc`, `herdr/config.toml` => `.config/herdr/config.toml`). Add new dotfiles there. For tools that keep runtime state next to their config (Herdr, Claude), link only the config file, never the folder. `rake clean` removes stale links into the repo.
+The dotfiles are designed to be installed via a Rake task that creates symlinks from the repository files to the appropriate locations in the user's home directory. Only the files listed in `DOTFILES` at the top of the `Rakefile` are linked; it maps each repo path to its home-relative target (e.g. `zshrc` => `.zshrc`, `herdr/config.toml` => `.config/herdr/config.toml`). Add new dotfiles there. For tools that keep runtime state next to their config (Herdr, Claude), link only the config file, never the folder. `~/.claude/settings.json` is deliberately not tracked: `herdr integration install claude` writes a machine-specific absolute path into it, so it is set up per machine instead. `rake clean` removes stale links into the repo.
 
 ## Key Commands
 

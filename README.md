@@ -9,9 +9,6 @@ These are config files to set up a system the way I like it.
 * [iTerm configuration](#iterm-configuration)
   * [Loading settings and data](#loading-settings-and-data)
   * [Updating the export](#updating-the-export)
-* [Herdr](#herdr)
-  * [Key bindings](#key-bindings)
-  * [Changing the config](#changing-the-config)
 
 Follow the steps in order. The installers in Pre-Install write
 to `~/.zshrc`, so run them all before `rake install` links
@@ -54,8 +51,7 @@ Install [Claude Code](https://code.claude.com). It installs to
 $ curl -fsSL https://claude.ai/install.sh | bash
 ```
 
-Install [Herdr](https://herdr.dev), a terminal workspace manager
-for AI coding agents (see [Herdr](#herdr) below):
+Install [Herdr](https://herdr.dev):
 ```
 $ curl -fsSL https://herdr.dev/install.sh | sh
 ```
@@ -113,6 +109,11 @@ $ git clone https://github.com/VundleVim/Vundle.vim.git ~/.vim/bundle/Vundle.vim
 
 Install the Vundle plugins by running `:BundleInstall` in vim.
 
+Install Herdr's Claude Code integration:
+```
+$ herdr integration install claude
+```
+
 ## iTerm configuration
 All iTerm settings, profiles and app data are kept in
 `iTerm2_settings.itermexport`, a full export made with iTerm's
@@ -142,74 +143,3 @@ After changing iTerm settings, save a new export over the old one:
 
 The export is a compressed archive, so `git diff` can't show
 what changed. Write the changes in the commit message.
-
-## Herdr
-[Herdr](https://herdr.dev) is a terminal workspace manager for
-AI coding agents. Like tmux, a background server keeps panes
-running after you detach, and it shows each agent's state
-(working, blocked, done) in a sidebar. It is not tmux, so
-`tmux.conf` doesn't apply to it.
-
-The config is `herdr/config.toml`. `rake install` links it to
-`~/.config/herdr/config.toml`, which is the only place Herdr
-reads it from. Only the file is linked, not the folder, because
-`~/.config/herdr` also holds Herdr's sockets, logs and sessions.
-
-To link it by hand instead:
-```
-$ mkdir -p ~/.config/herdr
-$ ln -sf ~/Code/dotfiles/herdr/config.toml ~/.config/herdr/config.toml
-```
-
-To restore Claude Code sessions in Herdr panes, install the
-Claude integration once on each machine:
-```
-$ herdr integration install claude
-$ herdr integration status
-```
-
-Changes from the defaults:
-* `prefix = "ctrl+a"`, the same prefix as tmux.
-* `prefix+%` also splits side by side, like tmux.
-* `onboarding = false` was written by Herdr itself when
-  first-run setup finished.
-
-Notifications use the default and show inside Herdr.
-
-### Key bindings
-All of these start with the prefix, `ctrl+a`.
-
-| Keys | Action |
-| --- | --- |
-| `c` | New tab |
-| `Shift+T` | Rename tab |
-| `Shift+X` | Close tab |
-| `v` or `%` | Split side by side |
-| `-` | Split top and bottom |
-| `x` | Close pane |
-| `z` | Zoom pane |
-| `h` `j` `k` `l` | Move focus |
-| `Shift+H` `J` `K` `L` | Swap panes |
-| `r` | Resize mode (`h`/`l` to resize) |
-| `Shift+D` | Close workspace |
-| `q` | Detach |
-| `?` | Show all bindings |
-
-There is no way to send `ctrl+a` itself to the pane, so vim's
-`ctrl+a` (increment a number) doesn't work inside Herdr. The
-same is already true in tmux, where `tmux.conf` uses `ctrl+a ctrl+a`
-to cycle panes.
-
-### Changing the config
-Edit `herdr/config.toml`, then apply it to the running server:
-```
-$ herdr server reload-config
-```
-
-See every setting and its default with `herdr --default-config`.
-
-Herdr also writes to `config.toml` itself, for example from its
-settings screen. If that replaces the link with a regular file,
-copy any changes you want to keep into `herdr/config.toml`, then
-run `rake install` again (it backs up the regular file and puts
-the link back).
