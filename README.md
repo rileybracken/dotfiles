@@ -122,6 +122,43 @@ $ herdr integration install claude
   panes and moderating them. Agents share files in `.agent-team/` at
   the project root, which `gitignore_global` ignores in every repo.
 
+### Claude Code setup
+`rake install` also sets up Claude Code for this user only. Nothing is
+written into any project repo:
+- Links `claude/CLAUDE.md` to `~/.claude/CLAUDE.md`, the global
+  instructions for every project. It says where project docs go: in the
+  repo when the repo is yours, and never into repos that aren't, so
+  coworkers' repos stay untouched.
+- Asks two questions once per machine, and links the chosen file into
+  `~/.claude/`:
+  - **Work or personal?** (`claude/machines` → `~/.claude/machine.md`).
+    On any machine, a repo is yours when all its remotes are under your
+    GitHub account, so a personal repo cloned on a work machine still
+    gets its docs. The answer only decides repos with no remote: yours on
+    a personal machine; on a work machine Claude asks first, since it's
+    probably an unpushed work repo.
+  - **Issue tracker?** (`claude/issue-trackers` →
+    `~/.claude/issue-tracker.md`): `linear` or `none`.
+
+  To change an answer, delete the link and run `rake install` again. To
+  add an option, add a file to that folder.
+- Installs [Matt Pocock's skills](https://github.com/mattpocock/skills)
+  as a Claude Code plugin with `--scope user`. The plugin updates itself.
+- Creates `~/Code/docs` for notes that span projects, and adds it to
+  `permissions.additionalDirectories` in `~/.claude/settings.json` so
+  Claude can use it from any project.
+
+Connect Linear on machines that use it. Add Linear's MCP server, then
+run `/mcp` in Claude Code to log in (check
+[Linear's MCP docs](https://linear.app/docs/mcp) if the address has changed):
+```
+$ claude mcp add --transport http --scope user linear https://mcp.linear.app/mcp
+```
+
+In each of your own repos, run `/setup-matt-pocock-skills` once. Choose
+**Other** for the issue tracker and record Linear with the team. Don't
+run it in repos you don't own.
+
 ## iTerm configuration
 All iTerm settings, profiles and app data are kept in
 `iTerm2_settings.itermexport`, a full export made with iTerm's
