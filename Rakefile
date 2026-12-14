@@ -16,6 +16,7 @@ DOTFILES = {
   # Link only the skill files: ~/.claude also holds sessions, settings and other skills.
   'claude/skills/herdr/SKILL.md'      => '.claude/skills/herdr/SKILL.md',
   'claude/skills/agent-team/SKILL.md' => '.claude/skills/agent-team/SKILL.md',
+  'claude/skills/how-i-work/SKILL.md' => '.claude/skills/how-i-work/SKILL.md',
   'claude/CLAUDE.md'                  => '.claude/CLAUDE.md',
 }.freeze
 
