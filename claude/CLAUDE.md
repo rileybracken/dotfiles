@@ -24,3 +24,7 @@ Then:
 A repo's own `docs/agents/issue-tracker.md` overrides this. Otherwise use this machine's tracker:
 
 @~/.claude/issue-tracker.md
+
+## How I work
+
+My own lessons for every machine, one bullet each. Record new ones with the `how-i-work` skill, which also decides whether a lesson is mine or a team's.
