@@ -28,3 +28,5 @@ A repo's own `docs/agents/issue-tracker.md` overrides this. Otherwise use this m
 ## How I work
 
 My own lessons for every machine, one bullet each. Record new ones with the `how-i-work` skill, which also decides whether a lesson is mine or a team's.
+
+- **Commit on a new branch, never on main**, in every repo. Push the branch and open a pull request (or merge request) for me to review, and leave merging to me. I review everything that ships, and I read every Markdown and steering file myself so I can answer for it.

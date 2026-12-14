@@ -8,7 +8,7 @@ Feedback is a **lesson**. Each lesson belongs in exactly one **layer**. Personal
 
 | Layer | Holds | Where | How |
 |---|---|---|---|
-| **I, everywhere** | the user's own way of working, on every machine | `~/Code/dotfiles` (see step 3) | edit, commit, push |
+| **I, everywhere** | the user's own way of working, on every machine | `~/Code/dotfiles` (see step 3) | branch, pull request |
 | **I, this repo** | the user's own way of working in one repo | `CLAUDE.local.md` at the repo root | edit |
 | **We, this repo** | the team's way of working in one repo | the repo's `CLAUDE.md`, `AGENTS.md` or `.claude/` | propose |
 | **We, the team or org** | shared across a team's repos, e.g. a whole platform area or company | the team's **home repo** or shared plugin | propose |
@@ -33,13 +33,13 @@ Done when exactly one row of the table is chosen.
 
 ### I, everywhere
 
-1. `git -C ~/Code/dotfiles pull --ff-only` first, because other machines push here too. If it fails, stop and tell the user.
+1. Update `main` with `git -C ~/Code/dotfiles pull --ff-only`, because other machines push here too. If it fails, stop and tell the user. Then make a new branch from `main` named for the lesson.
 2. Put the lesson where it is read:
    - About a tool or task that has a skill in `claude/skills/`: edit that skill.
    - Anything else: the `## How I work` section of `claude/CLAUDE.md`. Keep each lesson to one bullet; this file loads in every session.
    - A new file that must reach the home directory: add it to `DOTFILES` in the `Rakefile`, and tell the user to run `rake install` on their other machines.
 3. **Privacy check.** The dotfiles repo is pushed to GitHub. Read the diff and remove every company, client, coworker, internal host, project key, custom field id and internal URL. Write the lesson in general terms. A lesson that cannot be general is not "I, everywhere": go back to step 2.
-4. Commit with a message that states the lesson, and push. The user set up this skill so that lessons spread to every machine; pushing is the expected end of this step.
+4. Commit on the branch with a message that states the lesson. Push the branch and open a pull request with `gh pr create`; its body quotes the lesson and names every file changed. The user reads and merges it; other machines get the lesson after the merge.
 
 ### I, this repo
 
@@ -49,7 +49,7 @@ Add the lesson to `CLAUDE.local.md` at the repo root. Create it if missing. Git 
 
 Apply the global rules in `~/.claude/CLAUDE.md` for whether the repo is the user's own.
 
-- **The user's own repo:** edit the file, then show the diff.
+- **The user's own repo:** edit the file on a new branch, then open a pull request as in "I, everywhere".
 - **Any other repo:** draft the change and show it. Ask before you make a branch, commit, push or open a merge request.
 
 ### We, the team or org
