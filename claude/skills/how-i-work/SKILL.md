@@ -17,6 +17,8 @@ Feedback is a **lesson**. Each lesson belongs in exactly one **layer**. Personal
 
 Write the lesson as one positive rule: what to do, and in which situation. Add the reason when the user gave one. Show it to the user.
 
+If it repeats or contradicts an existing record (search `claude/` in the dotfiles for its statement), update that record instead of adding one: see [Lesson record](#lesson-record).
+
 Done when the user agrees with the wording.
 
 ## 2. Pick the layer
@@ -34,16 +36,16 @@ Done when exactly one row of the table is chosen.
 ### I, everywhere
 
 1. Update `main` with `git -C ~/Code/dotfiles pull --ff-only`, because other machines push here too. If it fails, stop and tell the user. Then make a new branch from `main` named for the lesson.
-2. Put the lesson where it is read:
-   - About a tool or task that has a skill in `claude/skills/`: edit that skill.
-   - Anything else: the `## How I work` section of `claude/CLAUDE.md`. Keep each lesson to one bullet; this file loads in every session.
+2. Write the lesson as a [lesson record](#lesson-record) where it is read:
+   - About a tool or task that has a skill in `claude/skills/`: under a `## Lessons` heading at the end of that skill.
+   - Anything else: the `## How I work` section of `claude/CLAUDE.md`.
    - A new file that must reach the home directory: add it to `DOTFILES` in the `Rakefile`, and tell the user to run `rake install` on their other machines.
 3. **Privacy check.** The dotfiles repo is pushed to GitHub. Read the diff and remove every company, client, coworker, internal host, project key, custom field id and internal URL. Write the lesson in general terms. A lesson that cannot be general is not "I, everywhere": go back to step 2.
 4. Commit on the branch with a message that states the lesson. Push the branch and open a pull request with `gh pr create`; its body quotes the lesson and names every file changed. The user reads and merges it; other machines get the lesson after the merge.
 
 ### I, this repo
 
-Add the lesson to `CLAUDE.local.md` at the repo root. Create it if missing. Git ignores it, so it stays on this machine and this checkout.
+Add the lesson as a [lesson record](#lesson-record) to `CLAUDE.local.md` at the repo root. Create it if missing. Number its records `L001`, `L002`, and so on, separately from the dotfiles records. Git ignores it, so it stays on this machine and this checkout.
 
 ### We, this repo
 
@@ -57,6 +59,29 @@ Apply the global rules in `~/.claude/CLAUDE.md` for whether the repo is the user
 Find the team's home repo or shared plugin: look for a pointer in the repo's `CLAUDE.md` or `AGENTS.md`, else ask the user. Draft the change against it and show it. Ask before you make a branch or open a merge request. If the user does not own it, offer to write the proposal as a merge request or a message to its owners.
 
 Done when the lesson is in its layer, or a proposal is in front of the user.
+
+## Lesson record
+
+Every personal lesson is one record in this shape:
+
+```markdown
+### A001: Commit on a new branch, never on main
+**Evidence**:
+- 2026-12-14: the user asked to review every change before it ships.
+
+**Confidence Level:** High
+**Last Updated:** 2026-12-14
+**Status:** Active
+```
+
+- **ID:** `A` and three digits, one sequence across all of `claude/` in the dotfiles. Take the highest existing ID plus one. Never reuse an ID.
+- **Statement:** the positive rule from step 1.
+- **Evidence:** one bullet per time the user gave or confirmed the lesson: the date and what happened, in general terms (the privacy check applies).
+- **Confidence Level:** `High` when the user stated the rule outright; `Medium` when you inferred it from a correction; `Low` when it rests on a single unclear case.
+- **Last Updated:** the date of the latest change to the record.
+- **Status:** `Active` or `Archived`. Follow `Active` records only.
+
+Updating a record: add an evidence bullet, raise the confidence if the new evidence is direct, and set the date. When the user drops or reverses a lesson, set `Archived`, add the reason as evidence, and move the record to the end of its section under `#### Archived`, keeping its ID.
 
 ## Related
 

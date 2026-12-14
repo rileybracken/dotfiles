@@ -27,6 +27,14 @@ A repo's own `docs/agents/issue-tracker.md` overrides this. Otherwise use this m
 
 ## How I work
 
-My own lessons for every machine, one bullet each. Record new ones with the `how-i-work` skill, which also decides whether a lesson is mine or a team's.
+My own lessons for every machine. Follow the `Active` ones. Record new ones with the `how-i-work` skill, which also decides whether a lesson is mine or a team's.
 
-- **Commit on a new branch, never on main**, in every repo. Push the branch and open a pull request (or merge request) for me to review, and leave merging to me. I review everything that ships, and I read every Markdown and steering file myself so I can answer for it.
+### A001: Commit on a new branch, never on main
+In every repo, push the branch and open a pull request (or merge request) for me to review, and leave merging to me.
+
+**Evidence**:
+- 2026-12-14: I asked for every change to come to me for review first. I read every Markdown and steering file that ships, so I can answer for it when someone asks.
+
+**Confidence Level:** High
+**Last Updated:** 2026-12-14
+**Status:** Active
