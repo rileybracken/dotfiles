@@ -29,7 +29,7 @@ A repo's own `docs/agents/issue-tracker.md` overrides this. Otherwise use this m
 
 My own lessons for every machine. Follow the `Active` ones. Record new ones with the `how-i-work` skill, which also decides whether a lesson is mine or a team's.
 
-### A001: Commit on a new branch, never on main
+### HIW-001: Commit on a new branch, never on main
 In every repo, push the branch and open a pull request (or merge request) for me to review, and leave merging to me.
 
 **Evidence**:

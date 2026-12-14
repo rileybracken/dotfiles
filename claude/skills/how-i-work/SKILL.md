@@ -45,7 +45,7 @@ Done when exactly one row of the table is chosen.
 
 ### I, this repo
 
-Add the lesson as a [lesson record](#lesson-record) to `CLAUDE.local.md` at the repo root. Create it if missing. Number its records `L001`, `L002`, and so on, separately from the dotfiles records. Git ignores it, so it stays on this machine and this checkout.
+Add the lesson as a [lesson record](#lesson-record) to `CLAUDE.local.md` at the repo root. Create it if missing. Git ignores it, so it stays on this machine and this checkout.
 
 ### We, this repo
 
@@ -65,7 +65,7 @@ Done when the lesson is in its layer, or a proposal is in front of the user.
 Every personal lesson is one record in this shape:
 
 ```markdown
-### A001: Commit on a new branch, never on main
+### HIW-001: Commit on a new branch, never on main
 **Evidence**:
 - 2026-12-14: the user asked to review every change before it ships.
 
@@ -74,7 +74,7 @@ Every personal lesson is one record in this shape:
 **Status:** Active
 ```
 
-- **ID:** `A` and three digits, one sequence across all of `claude/` in the dotfiles. Take the highest existing ID plus one. Never reuse an ID.
+- **ID:** `HIW-` and three digits, one sequence for every personal lesson. Take the highest ID in `claude/` in the dotfiles and in this repo's `CLAUDE.local.md`, plus one. Never reuse an ID.
 - **Statement:** the positive rule from step 1.
 - **Evidence:** one bullet per time the user gave or confirmed the lesson: the date and what happened, in general terms (the privacy check applies).
 - **Confidence Level:** `High` when the user stated the rule outright; `Medium` when you inferred it from a correction; `Low` when it rests on a single unclear case.
