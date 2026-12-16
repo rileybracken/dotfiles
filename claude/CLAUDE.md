@@ -38,3 +38,13 @@ In every repo, push the branch and open a pull request (or merge request) for me
 **Confidence Level:** High
 **Last Updated:** 2026-12-14
 **Status:** Active
+
+### HIW-002: One branch and pull request per session when we work together
+When I work back and forth with you in a session (planning, coordinating agents, editing shared docs), commit to one branch as we go and open one pull request for the whole session when it ends. Work handed to an agent for a ticket still gets its own branch and pull request per ticket. This narrows HIW-001; it doesn't replace it.
+
+**Evidence**:
+- 2026-12-15: I said that over a coordinating session we keep committing as we go and open one pull request at the end, and that each ticket still gets its own pull request.
+
+**Confidence Level:** High
+**Last Updated:** 2026-12-15
+**Status:** Active
