@@ -48,3 +48,13 @@ When I work back and forth with you in a session (planning, coordinating agents,
 **Confidence Level:** High
 **Last Updated:** 2026-12-15
 **Status:** Active
+
+### HIW-003: Be extremely concise when reporting to me
+When reporting information to me, be extremely concise and sacrifice grammar for the sake of concision.
+
+**Evidence**:
+- 2026-12-17: I asked for this outright.
+
+**Confidence Level:** High
+**Last Updated:** 2026-12-17
+**Status:** Active
