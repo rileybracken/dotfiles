@@ -150,15 +150,16 @@ written into any project repo:
 - Offers to clone your private `me` repo (`ME_REPO` in the `Rakefile`)
   and links it, as a whole folder, to `~/.claude/me`. It holds your
   global instructions, your decisions about how you work, the
-  coordinator playbook and skills such as `decisions`, and
+  coordinator playbook and skills such as `opinions`, and
   `claude/CLAUDE.md` imports `~/.claude/me/CLAUDE.md`. Until it is
   cloned, `~/.claude/me` links to the stub in `claude/me-missing`, which
   tells Claude to remind you. Everything refers to it through
   `~/.claude/me`, never the clone path. Each skill in `me/skills` is
   linked file by file to `~/.claude/skills/<name>/SKILL.md`, and
   `rake clean` removes the link when a skill leaves `me`. The
-  `decisions` skill moved here from dotfiles: after pulling, run
-  `rake clean` and then `rake install` to swap its link.
+  `decisions` skill moved here from dotfiles and is now `opinions`:
+  after pulling, run `rake clean` and then `rake install` to swap its
+  link.
 - Asks two questions once per machine, and links the chosen file into
   `~/.claude/`:
   - **Work or personal?** (`claude/machines` → `~/.claude/machine.md`).
