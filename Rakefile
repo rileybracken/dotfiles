@@ -18,13 +18,6 @@ DOTFILES = {
   'claude/CLAUDE.md'                  => '.claude/CLAUDE.md',
 }.freeze
 
-# Per-machine choices: rake install asks once and links the chosen file from
-# the repo folder to the home path, which ~/.claude/me/CLAUDE.md imports.
-MACHINE_CHOICES = [
-  { prompt: 'is this machine for work or personal use?', dir: 'claude/machines', link: '.claude/machine.md' },
-  { prompt: 'issue tracker for this machine?', dir: 'claude/issue-trackers', link: '.claude/issue-tracker.md' },
-].freeze
-
 # Claude Code plugins installed for this user only (never into a repo).
 CLAUDE_PLUGINS = %w[mattpocock-skills@claude-plugins-official].freeze
 
@@ -77,34 +70,9 @@ task :install do
   end
 
   create_gitconfig_local
-  MACHINE_CHOICES.each { |choice| choose_for_machine(**choice) }
   set_up_me
   install_claude_plugins
   FileUtils.mkdir_p(File.join(Dir.home, '.tmp'))
-end
-
-def choose_for_machine(prompt:, dir:, link:)
-  target = File.join(Dir.home, link)
-  if File.symlink?(target) && File.exist?(target)
-    puts "~/#{link} uses #{File.basename(File.readlink(target), '.md')}"
-    return
-  end
-  if File.exist?(target)
-    puts "~/#{link} is a real file; leaving it alone"
-    return
-  end
-
-  options = Dir.glob(File.join(REPO, dir, '*.md')).map { |f| File.basename(f, '.md') }.sort
-  print "#{prompt} [#{options.join('/')}] "
-  choice = $stdin.gets.to_s.chomp
-  unless options.include?(choice)
-    puts "skipping ~/#{link}; run rake install again to choose"
-    return
-  end
-
-  File.delete(target) if File.symlink?(target)
-  FileUtils.mkdir_p(File.dirname(target))
-  link_file(File.join(REPO, dir, "#{choice}.md"), target)
 end
 
 def set_up_me
@@ -207,7 +175,7 @@ end
 
 desc "remove links in the home directory that point into this repo but aren't in DOTFILES"
 task :clean do
-  home_paths = DOTFILES.values + MACHINE_CHOICES.map { |choice| choice[:link] } + ME_LINKS.values
+  home_paths = DOTFILES.values + ME_LINKS.values
   keep = home_paths.map { |home_path| File.join(Dir.home, home_path) }
   skills = File.join(Dir.home, '.claude', 'skills')
   # Skill links sit one folder down, so a renamed skill's old folder is checked too.

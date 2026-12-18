@@ -160,19 +160,10 @@ written into any project repo:
   `decisions` skill moved here from dotfiles and is now `opinions`:
   after pulling, run `rake clean` and then `rake install` to swap its
   link.
-- Asks two questions once per machine, and links the chosen file into
-  `~/.claude/`:
-  - **Work or personal?** (`claude/machines` → `~/.claude/machine.md`).
-    On any machine, a repo is yours when all its remotes are under your
-    GitHub account, so a personal repo cloned on a work machine still
-    gets its docs. The answer only decides repos with no remote: yours on
-    a personal machine; not yours on a work machine, since it's probably
-    an unpushed work repo.
-  - **Issue tracker?** (`claude/issue-trackers` →
-    `~/.claude/issue-tracker.md`): `linear` or `none`.
-
-  To change an answer, delete the link and run `rake install` again. To
-  add an option, add a file to that folder.
+- Each repo says what it is in its own `CLAUDE.md`, and each
+  workstream's home repo names its issue tracker, so `rake install` asks
+  nothing per machine. `rake clean` removes the old
+  `~/.claude/machine.md` and `~/.claude/issue-tracker.md` links.
 - Installs [Matt Pocock's skills](https://github.com/mattpocock/skills)
   as a Claude Code plugin with `--scope user`. The plugin updates itself.
 
