@@ -122,7 +122,7 @@ $ herdr integration install claude
   panes and moderating them. Agents share files in `.agent-team/` at
   the project root, which `gitignore_global` ignores in every repo.
 - `decisions` records a decision or a preference where it will be
-  followed: in Me for how you work, or in a project's `DECISIONS.md`.
+  followed: in Me for how you work, or in a workstream's `DECISIONS.md`.
   It was called `how-i-work`; after pulling the rename, run
   `rake install` and then `rake clean` to swap the links.
 

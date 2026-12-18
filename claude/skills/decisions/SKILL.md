@@ -1,6 +1,6 @@
 ---
 name: decisions
-description: "Record a decision or assumption where it will be followed: in Me (how the user works, on every machine) or in a project's DECISIONS.md. Use when the user corrects you, states a preference or a rule for next time (\"from now on\", \"always\", \"never\", \"I prefer\", \"remember\"), makes or changes a decision about a project (\"we decided\", \"assume\"), or asks to update their decisions. Use this, never auto-memory, for feedback and preferences."
+description: "Record a decision or assumption where it will be followed: in Me (how the user works, on every machine) or in a workstream's DECISIONS.md. Use when the user corrects you, states a preference or a rule for next time (\"from now on\", \"always\", \"never\", \"I prefer\", \"remember\"), makes or changes a decision about a workstream or one of its projects (\"we decided\", \"assume\"), or asks to update their decisions. Use this, never auto-memory, for feedback and preferences."
 ---
 # Decisions
 
@@ -9,11 +9,11 @@ A **record** is one decision or assumption: held for now, open to change, with a
 | Level | Holds | Where | How |
 |---|---|---|---|
 | **Me** | how the user works, on every machine | `~/.claude/me/DECISIONS.md` (the private `me` repo) | branch and pull request in `me`, privacy check |
-| **Project** | decisions and assumptions about one coordinator's project | that coordinator's home repo: `DECISIONS.md` at its root | branch and pull request in the home repo |
+| **Workstream** | decisions and assumptions about one coordinator's workstream | that coordinator's home repo: `DECISIONS.md` at its root | branch and pull request in the home repo |
 
-A **home repo** is a coordinator's repo: its `CLAUDE.md` has an `## Other repos` section that lists the project's code repos.
+A **workstream** is the unit one coordinator covers: one or more projects (an app or codebase each) and their repos. It can split later, each part with its own home repo. A **home repo** is a workstream's coordinator repo: its `CLAUDE.md` has an `## Other repos` section that lists the workstream's code repos.
 
-A Me record beats a project record. That rule lives in Me, so every session loads it.
+A Me record beats a workstream record. That rule lives in Me, so every session loads it.
 
 ## 1. Name the record
 
@@ -26,11 +26,11 @@ Done when the user agrees with the wording.
 ## 2. Pick the level
 
 - **About how the user works** (how you talk to them, commit, review, report, ask): Me.
-- **About a coordinator's project** (its product, users, domain, tools, code): that project's home repo, even when this session runs in one of its code repos. Find the home repo whose `## Other repos` lists this repo. If you can't tell which project, ask.
-- **Tied to no coordinator's project:** don't record it. Tell the user it has no home.
+- **About a coordinator's workstream** (its projects, product, users, domain, tools, code): that workstream's home repo, even when this session runs in one of its code repos. Find the home repo whose `## Other repos` lists this repo. If you can't tell which workstream, ask.
+- **Tied to no coordinator's workstream:** don't record it. Tell the user it has no home.
 - **A one-way door** (hard to reverse, surprising without context, the result of a real trade-off): propose an ADR in the home repo's `docs/` instead.
 
-Before writing a project record, read `~/.claude/me/DECISIONS.md`. If the new record clashes with a Me record, stop and tell the user both statements.
+Before writing a workstream record, read `~/.claude/me/DECISIONS.md`. If the new record clashes with a Me record, stop and tell the user both statements.
 
 Done when exactly one level is chosen.
 
@@ -38,7 +38,7 @@ Done when exactly one level is chosen.
 
 1. Update the repo with `git -C <repo> pull --ff-only`, because other machines push to it too. If it fails, stop and tell the user. Make a new branch from `main` named for the record. For Me, `<repo>` is `~/.claude/me`.
 2. Add the record at the end of `DECISIONS.md`, in the [record format](#record-format). Create the file if it is missing.
-3. **Privacy check, Me only.** The `me` repo syncs between work and personal machines. Read the diff and remove every company, client, coworker, project, internal host, ticket key and internal URL. Write the record in general terms. A record that cannot be general belongs to a project: go back to step 2.
+3. **Privacy check, Me only.** The `me` repo syncs between work and personal machines. Read the diff and remove every company, client, coworker, workstream, project, internal host, ticket key and internal URL. Write the record in general terms. A record that cannot be general belongs to a workstream: go back to step 2.
 4. Commit with a message that states the record. Push the branch and open a pull request; its body quotes the record. The user reads and merges it.
 
 Done when the pull request is open.
@@ -51,7 +51,7 @@ Why: I review everything that ships.
 2026-12-18
 ```
 
-- **ID:** `HIW-` and three digits in Me; `D-` and three digits in a project. Take the highest ID in that `DECISIONS.md` and its `DECISIONS-archive.md`, plus one. Never reuse an ID.
+- **ID:** `HIW-` and three digits in Me; `D-` and three digits in a workstream. Take the highest ID in that `DECISIONS.md` and its `DECISIONS-archive.md`, plus one. Never reuse an ID.
 - **Statement:** the positive rule from step 1.
 - **Why:** one line.
 - **Date:** the day the record was made or last revised.

@@ -17,7 +17,7 @@ Then:
 - **A repo that is mine:** docs live in the repo itself. Running `/setup-matt-pocock-skills` there is fine.
 - **A repo that isn't mine:** never create or edit `docs/agents/`, `GLOSSARY.md`, ADRs or an `## Agent skills` section, and never run `/setup-matt-pocock-skills`. Other developers would see those changes. Docs go in the home repo whose `## Other repos` section lists this repo. If that is unclear, ask me once.
 - **When in doubt** (no machine type above, or a remote you can't place), treat the repo as not mine.
-- **Notes that span several repos** go in the `docs/` folder of the home repo they belong to.
+- **Notes that span several repos** go in the `docs/` folder of their workstream's home repo.
 
 ## Issue tracker
 
@@ -31,4 +31,4 @@ My decisions about how I work, from my private `me` repo, which `rake install` l
 
 @~/.claude/me/CLAUDE.md
 
-Auto-memory holds pointers only, such as where a list lives. Feedback, preferences and decisions go through the `decisions` skill into Me or the project's `DECISIONS.md`, never into memory.
+Auto-memory holds pointers only, such as where a list lives. Feedback, preferences and decisions go through the `decisions` skill into Me or the workstream's `DECISIONS.md`, never into memory.
