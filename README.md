@@ -159,8 +159,7 @@ written into any project repo:
   `rake clean` removes the link when a skill leaves `me`.
 - Each repo says what it is in its own `CLAUDE.md`, and each
   workstream's home repo names its issue tracker, so `rake install` asks
-  nothing per machine. `rake clean` removes the old
-  `~/.claude/machine.md` and `~/.claude/issue-tracker.md` links.
+  nothing per machine.
 - Installs [Matt Pocock's skills](https://github.com/mattpocock/skills)
   as a Claude Code plugin with `--scope user`. The plugin updates itself.
 
