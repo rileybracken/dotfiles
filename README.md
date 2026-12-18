@@ -114,29 +114,41 @@ Install Herdr's Claude Code integration:
 $ herdr integration install claude
 ```
 
-`rake install` also links two Claude Code skills from `claude/skills`:
+`rake install` also links three Claude Code skills from `claude/skills`:
 - `herdr` loads Herdr's own agent guide (`herdr --skill`) live from the
   installed binary each time it runs, so it stays current after
   `herdr update` with nothing to regenerate.
 - `agent-team` is the playbook for running several agents in Herdr
   panes and moderating them. Agents share files in `.agent-team/` at
   the project root, which `gitignore_global` ignores in every repo.
+- `decisions` records a decision or a preference where it will be
+  followed: in Me for how you work, or in a project's `DECISIONS.md`.
+  It was called `how-i-work`; after pulling the rename, run
+  `rake install` and then `rake clean` to swap the links.
 
 ### Claude Code setup
 `rake install` also sets up Claude Code for this user only. Nothing is
 written into any project repo:
 - Links `claude/CLAUDE.md` to `~/.claude/CLAUDE.md`, the global
   instructions for every project. It says where project docs go: in the
-  repo when the repo is yours, and never into repos that aren't, so
-  coworkers' repos stay untouched.
+  repo when the repo is yours (a coordinator's home repo always is), and
+  never into repos that aren't, so coworkers' repos stay untouched. Their
+  docs go in the home repo that lists them.
+- Offers to clone your private `me` repo (`ME_REPO` in the `Rakefile`)
+  and links it, as a whole folder, to `~/.claude/me`. It holds your
+  decisions about how you work and the coordinator playbook, and
+  `claude/CLAUDE.md` imports `~/.claude/me/CLAUDE.md`. Until it is
+  cloned, `~/.claude/me` links to the stub in `claude/me-missing`, which
+  tells Claude to remind you. Everything refers to it through
+  `~/.claude/me`, never the clone path.
 - Asks two questions once per machine, and links the chosen file into
   `~/.claude/`:
   - **Work or personal?** (`claude/machines` → `~/.claude/machine.md`).
     On any machine, a repo is yours when all its remotes are under your
     GitHub account, so a personal repo cloned on a work machine still
     gets its docs. The answer only decides repos with no remote: yours on
-    a personal machine; on a work machine Claude asks first, since it's
-    probably an unpushed work repo.
+    a personal machine; not yours on a work machine, since it's probably
+    an unpushed work repo.
   - **Issue tracker?** (`claude/issue-trackers` →
     `~/.claude/issue-tracker.md`): `linear` or `none`.
 
@@ -144,9 +156,6 @@ written into any project repo:
   add an option, add a file to that folder.
 - Installs [Matt Pocock's skills](https://github.com/mattpocock/skills)
   as a Claude Code plugin with `--scope user`. The plugin updates itself.
-- Creates `~/Code/docs` for notes that span projects, and adds it to
-  `permissions.additionalDirectories` in `~/.claude/settings.json` so
-  Claude can use it from any project.
 
 Connect Linear on machines that use it. Add Linear's MCP server, then
 run `/mcp` in Claude Code to log in (check
