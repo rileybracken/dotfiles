@@ -133,35 +133,32 @@ Install Herdr's Claude Code integration:
 $ herdr integration install claude
 ```
 
-`rake install` also links three Claude Code skills from `claude/skills`:
+`rake install` also links two Claude Code skills from `claude/skills`:
 - `herdr` loads Herdr's own agent guide (`herdr --skill`) live from the
   installed binary each time it runs, so it stays current after
   `herdr update` with nothing to regenerate.
 - `agent-team` is the playbook for running several agents in Herdr
   panes and moderating them. Agents share files in `.agent-team/` at
   the project root, which `gitignore_global` ignores in every repo.
-- `decisions` records a decision or a preference where it will be
-  followed: in Me for how you work, or in a workstream's `OPINIONS.md`.
-  It was called `how-i-work`; after pulling the rename, run
-  `rake install` and then `rake clean` to swap the links.
 
 ### Claude Code setup
 `rake install` also sets up Claude Code for this user only. Nothing is
 written into any project repo:
-- Links `claude/CLAUDE.md` to `~/.claude/CLAUDE.md`, the global
-  instructions for every project. It says where project docs go: in the
-  repo when the repo is yours (a coordinator's home repo always is), and
-  never into repos that aren't, so coworkers' repos stay untouched. Their
-  docs go in the home repo that lists them.
+- Links `claude/CLAUDE.md` to `~/.claude/CLAUDE.md`. It is a one-line
+  pointer: the global instructions live in your private `me` repo, at
+  `~/.claude/me/CLAUDE.md`.
 - Offers to clone your private `me` repo (`ME_REPO` in the `Rakefile`)
   and links it, as a whole folder, to `~/.claude/me`. It holds your
-  decisions about how you work and the coordinator playbook, and
+  global instructions, your decisions about how you work, the
+  coordinator playbook and skills such as `decisions`, and
   `claude/CLAUDE.md` imports `~/.claude/me/CLAUDE.md`. Until it is
   cloned, `~/.claude/me` links to the stub in `claude/me-missing`, which
   tells Claude to remind you. Everything refers to it through
   `~/.claude/me`, never the clone path. Each skill in `me/skills` is
   linked file by file to `~/.claude/skills/<name>/SKILL.md`, and
-  `rake clean` removes the link when a skill leaves `me`.
+  `rake clean` removes the link when a skill leaves `me`. The
+  `decisions` skill moved here from dotfiles: after pulling, run
+  `rake clean` and then `rake install` to swap its link.
 - Asks two questions once per machine, and links the chosen file into
   `~/.claude/`:
   - **Work or personal?** (`claude/machines` → `~/.claude/machine.md`).

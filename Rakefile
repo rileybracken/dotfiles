@@ -15,12 +15,11 @@ DOTFILES = {
   # Link only the skill files: ~/.claude also holds sessions, settings and other skills.
   'claude/skills/herdr/SKILL.md'      => '.claude/skills/herdr/SKILL.md',
   'claude/skills/agent-team/SKILL.md' => '.claude/skills/agent-team/SKILL.md',
-  'claude/skills/decisions/SKILL.md'  => '.claude/skills/decisions/SKILL.md',
   'claude/CLAUDE.md'                  => '.claude/CLAUDE.md',
 }.freeze
 
 # Per-machine choices: rake install asks once and links the chosen file from
-# the repo folder to the home path, which claude/CLAUDE.md imports.
+# the repo folder to the home path, which ~/.claude/me/CLAUDE.md imports.
 MACHINE_CHOICES = [
   { prompt: 'is this machine for work or personal use?', dir: 'claude/machines', link: '.claude/machine.md' },
   { prompt: 'issue tracker for this machine?', dir: 'claude/issue-trackers', link: '.claude/issue-tracker.md' },
