@@ -19,7 +19,7 @@ A Me record beats a workstream record. That rule lives in Me, so every session l
 
 Write it as one positive statement: what to do or what holds, and when. Add the reason the user gave. Show it to the user.
 
-If it repeats or contradicts a record at the same level, revise that record instead: see [Revising and archiving](#revising-and-archiving).
+If it repeats or contradicts a record at the same level, revise that record instead: see [Revising and retiring](#revising-and-retiring).
 
 Done when the user agrees with the wording.
 
@@ -46,22 +46,22 @@ Done when the pull request is open.
 ## Record format
 
 ```markdown
-### HIW-006: Show the diff before each commit
+### ME-006: Show the diff before each commit
 Why: I review everything that ships.
 2026-12-18
 ```
 
-- **ID:** `HIW-` and three digits in Me; `D-` and three digits in a workstream. Take the highest ID in that `DECISIONS.md` and its `DECISIONS-archive.md`, plus one. Never reuse an ID.
+- **ID:** `ME-` and three digits in Me; `D-` and three digits in a workstream. The different prefixes keep the two apart when they conflict. Take the highest ID in that `DECISIONS.md`, plus one. Never reuse an ID: if the newest record was retired, find its ID in `git log -p DECISIONS.md`.
 - **Statement:** the positive rule from step 1.
 - **Why:** one line.
 - **Date:** the day the record was made or last revised.
 
 Older records with `Evidence`, `Confidence Level` and `Status` fields convert to this format when they are next revised.
 
-## Revising and archiving
+## Revising and retiring
 
 - **Revise:** change the statement or why line, add a dated evidence bullet under it saying what changed and why, and set the date.
-- **Archive** (the user drops or reverses it): add a dated bullet with the reason, then move the record to `DECISIONS-archive.md` in the same repo, keeping its ID. Nothing imports that file.
+- **Retire** (the user drops or reverses it): delete the record. Git history keeps it; the commit message gives the reason.
 
 ## Related
 
