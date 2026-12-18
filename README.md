@@ -2,6 +2,7 @@
 
 These are config files to set up a system the way I like it.
 
+* [Quick start](#quick-start)
 * [Pre-Install](#pre-install)
 * [Set up GitHub](#set-up-github)
 * [Installation](#installation)
@@ -14,6 +15,24 @@ Follow the steps in order. The installers in Pre-Install write
 to `~/.zshrc`, so run them all before `rake install` links
 `~/.zshrc` to this repo. If an installer runs afterwards, it
 edits the repo's `zshrc` instead and leaves an uncommitted change.
+
+## Quick start
+The whole setup on a fresh laptop, in order. Each step is described in
+full below.
+
+1. Install Claude Code, git, the GitHub CLI and Herdr
+   ([Pre-Install](#pre-install)).
+2. Log in with `gh auth login` to your personal GitHub account, even on a
+   work laptop, so `rake install` can clone your private `me` repo
+   ([Set up GitHub](#set-up-github)).
+3. Clone this repo and run `rake install` ([Installation](#installation)).
+   It asks for the machine type and issue tracker, links the dotfiles,
+   clones `me` and links it, and installs the Claude Code plugin.
+4. Run `herdr integration install claude` ([Post-Install](#post-install)).
+5. Start Claude in any folder and say "new workstream". The
+   `new-workstream` skill (from `me`) creates the workstream's home repo.
+6. Start the coordinator: open a Herdr session inside the home repo and
+   start Claude there. Approve the playbook import on first launch.
 
 ## Pre-Install
 Set up the laptop with [Thoughtbot's laptop script](https://github.com/thoughtbot/laptop).
@@ -140,7 +159,9 @@ written into any project repo:
   `claude/CLAUDE.md` imports `~/.claude/me/CLAUDE.md`. Until it is
   cloned, `~/.claude/me` links to the stub in `claude/me-missing`, which
   tells Claude to remind you. Everything refers to it through
-  `~/.claude/me`, never the clone path.
+  `~/.claude/me`, never the clone path. Each skill in `me/skills` is
+  linked file by file to `~/.claude/skills/<name>/SKILL.md`, and
+  `rake clean` removes the link when a skill leaves `me`.
 - Asks two questions once per machine, and links the chosen file into
   `~/.claude/`:
   - **Work or personal?** (`claude/machines` → `~/.claude/machine.md`).

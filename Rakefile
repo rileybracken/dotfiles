@@ -145,6 +145,28 @@ def set_up_me
     link_file(source, target)
     puts "#{name} is the stub; clone ~/#{ME_REPO} and run rake install again" if source == stub
   end
+
+  link_me_skills
+end
+
+# Claude finds skills only under ~/.claude/skills/<name>/, so each skill in
+# the Me repo is linked file by file, through ~/.claude/me.
+def link_me_skills
+  me = File.join(Dir.home, ME_LINKS['.'])
+  Dir.glob(File.join(me, 'skills', '*', 'SKILL.md')).sort.each do |source|
+    skill = File.basename(File.dirname(source))
+    target = File.join(Dir.home, '.claude', 'skills', skill, 'SKILL.md')
+    name = "~/.claude/skills/#{skill}/SKILL.md"
+
+    if File.symlink?(target) && File.readlink(target) == source
+      puts "#{name} is already linked"
+    elsif File.exist?(target) || File.symlink?(target)
+      puts "#{name} already exists; leaving it alone"
+    else
+      FileUtils.mkdir_p(File.dirname(target))
+      link_file(source, target)
+    end
+  end
 end
 
 def install_claude_plugins
@@ -199,7 +221,9 @@ task :clean do
     next if keep.include?(path)
 
     dest = File.readlink(path)
-    next unless dest == REPO || dest.start_with?("#{REPO}/")
+    # A Me skill link is stale once its skill leaves the Me repo.
+    me_skill = dest.start_with?(File.join(Dir.home, ME_LINKS['.'], 'skills') + '/') && !File.exist?(path)
+    next unless dest == REPO || dest.start_with?("#{REPO}/") || me_skill
 
     puts "removing #{path.sub(Dir.home, '~')} -> #{dest}"
     File.delete(path)

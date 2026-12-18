@@ -31,4 +31,6 @@ My decisions about how I work, from my private `me` repo, which `rake install` l
 
 @~/.claude/me/CLAUDE.md
 
+If you are in a home repo (its `CLAUDE.md` has `## Other repos`) that does not import `@~/.claude/me/playbook/coordinator.md`, say so and offer the `new-workstream` skill's fix.
+
 Auto-memory holds pointers only, such as where a list lives. Feedback, preferences and decisions go through the `decisions` skill into Me or the workstream's `DECISIONS.md`, never into memory.
