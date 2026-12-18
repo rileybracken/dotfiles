@@ -149,17 +149,14 @@ written into any project repo:
   `~/.claude/me/CLAUDE.md`.
 - Offers to clone your private `me` repo (`ME_REPO` in the `Rakefile`)
   and links it, as a whole folder, to `~/.claude/me`. It holds your
-  global instructions, your decisions about how you work, the
+  global instructions, your opinions about how you work, the
   coordinator playbook and skills such as `opinions`, and
   `claude/CLAUDE.md` imports `~/.claude/me/CLAUDE.md`. Until it is
   cloned, `~/.claude/me` links to the stub in `claude/me-missing`, which
   tells Claude to remind you. Everything refers to it through
   `~/.claude/me`, never the clone path. Each skill in `me/skills` is
   linked file by file to `~/.claude/skills/<name>/SKILL.md`, and
-  `rake clean` removes the link when a skill leaves `me`. The
-  `decisions` skill moved here from dotfiles and is now `opinions`:
-  after pulling, run `rake clean` and then `rake install` to swap its
-  link.
+  `rake clean` removes the link when a skill leaves `me`.
 - Each repo says what it is in its own `CLAUDE.md`, and each
   workstream's home repo names its issue tracker, so `rake install` asks
   nothing per machine. `rake clean` removes the old
