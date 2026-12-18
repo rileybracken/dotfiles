@@ -21,7 +21,7 @@ Then:
 
 ## Issue tracker
 
-A repo's own `docs/agents/issue-tracker.md` overrides this. Otherwise use this machine's tracker:
+A repo's own `docs/agents/issue-tracker.md` overrides this. So does a workstream's Tracker lens slot (in its home repo's `CLAUDE.md`) when it names a different tool, for that workstream's work. The slot also names the workstream's project or board. Otherwise use this machine's tracker:
 
 @~/.claude/issue-tracker.md
 
