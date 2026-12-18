@@ -2,6 +2,7 @@
 
 These are config files to set up a system the way I like it.
 
+* [Quick start](#quick-start)
 * [Pre-Install](#pre-install)
 * [Set up GitHub](#set-up-github)
 * [Installation](#installation)
@@ -14,6 +15,24 @@ Follow the steps in order. The installers in Pre-Install write
 to `~/.zshrc`, so run them all before `rake install` links
 `~/.zshrc` to this repo. If an installer runs afterwards, it
 edits the repo's `zshrc` instead and leaves an uncommitted change.
+
+## Quick start
+The whole setup on a fresh laptop, in order. Each step is described in
+full below.
+
+1. Install Claude Code, git, the GitHub CLI and Herdr
+   ([Pre-Install](#pre-install)).
+2. Log in with `gh auth login` to your personal GitHub account, even on a
+   work laptop, so `rake install` can clone your private `me` repo
+   ([Set up GitHub](#set-up-github)).
+3. Clone this repo and run `rake install` ([Installation](#installation)).
+   It asks for the machine type and issue tracker, links the dotfiles,
+   clones `me` and links it, and installs the Claude Code plugin.
+4. Run `herdr integration install claude` ([Post-Install](#post-install)).
+5. Start Claude in any folder and say "new workstream". The
+   `new-workstream` skill (from `me`) creates the workstream's home repo.
+6. Start the coordinator: open a Herdr session inside the home repo and
+   start Claude there. Approve the playbook import on first launch.
 
 ## Pre-Install
 Set up the laptop with [Thoughtbot's laptop script](https://github.com/thoughtbot/laptop).
@@ -125,18 +144,29 @@ $ herdr integration install claude
 ### Claude Code setup
 `rake install` also sets up Claude Code for this user only. Nothing is
 written into any project repo:
-- Links `claude/CLAUDE.md` to `~/.claude/CLAUDE.md`, the global
-  instructions for every project. It says where project docs go: in the
-  repo when the repo is yours, and never into repos that aren't, so
-  coworkers' repos stay untouched.
+- Links `claude/CLAUDE.md` to `~/.claude/CLAUDE.md`. It is a one-line
+  pointer: the global instructions live in your private `me` repo, at
+  `~/.claude/me/CLAUDE.md`.
+- Offers to clone your private `me` repo (`ME_REPO` in the `Rakefile`)
+  and links it, as a whole folder, to `~/.claude/me`. It holds your
+  global instructions, your decisions about how you work, the
+  coordinator playbook and skills such as `decisions`, and
+  `claude/CLAUDE.md` imports `~/.claude/me/CLAUDE.md`. Until it is
+  cloned, `~/.claude/me` links to the stub in `claude/me-missing`, which
+  tells Claude to remind you. Everything refers to it through
+  `~/.claude/me`, never the clone path. Each skill in `me/skills` is
+  linked file by file to `~/.claude/skills/<name>/SKILL.md`, and
+  `rake clean` removes the link when a skill leaves `me`. The
+  `decisions` skill moved here from dotfiles: after pulling, run
+  `rake clean` and then `rake install` to swap its link.
 - Asks two questions once per machine, and links the chosen file into
   `~/.claude/`:
   - **Work or personal?** (`claude/machines` → `~/.claude/machine.md`).
     On any machine, a repo is yours when all its remotes are under your
     GitHub account, so a personal repo cloned on a work machine still
     gets its docs. The answer only decides repos with no remote: yours on
-    a personal machine; on a work machine Claude asks first, since it's
-    probably an unpushed work repo.
+    a personal machine; not yours on a work machine, since it's probably
+    an unpushed work repo.
   - **Issue tracker?** (`claude/issue-trackers` →
     `~/.claude/issue-tracker.md`): `linear` or `none`.
 
@@ -144,9 +174,6 @@ written into any project repo:
   add an option, add a file to that folder.
 - Installs [Matt Pocock's skills](https://github.com/mattpocock/skills)
   as a Claude Code plugin with `--scope user`. The plugin updates itself.
-- Creates `~/Code/docs` for notes that span projects, and adds it to
-  `permissions.additionalDirectories` in `~/.claude/settings.json` so
-  Claude can use it from any project.
 
 Connect Linear on machines that use it. Add Linear's MCP server, then
 run `/mcp` in Claude Code to log in (check

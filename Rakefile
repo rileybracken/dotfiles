@@ -1,6 +1,5 @@
 require 'rake'
 require 'fileutils'
-require 'json'
 
 # Repo path => where it is linked, relative to the home directory.
 # Anything not listed here stays in the repo only.
@@ -16,12 +15,11 @@ DOTFILES = {
   # Link only the skill files: ~/.claude also holds sessions, settings and other skills.
   'claude/skills/herdr/SKILL.md'      => '.claude/skills/herdr/SKILL.md',
   'claude/skills/agent-team/SKILL.md' => '.claude/skills/agent-team/SKILL.md',
-  'claude/skills/how-i-work/SKILL.md' => '.claude/skills/how-i-work/SKILL.md',
   'claude/CLAUDE.md'                  => '.claude/CLAUDE.md',
 }.freeze
 
 # Per-machine choices: rake install asks once and links the chosen file from
-# the repo folder to the home path, which claude/CLAUDE.md imports.
+# the repo folder to the home path, which ~/.claude/me/CLAUDE.md imports.
 MACHINE_CHOICES = [
   { prompt: 'is this machine for work or personal use?', dir: 'claude/machines', link: '.claude/machine.md' },
   { prompt: 'issue tracker for this machine?', dir: 'claude/issue-trackers', link: '.claude/issue-tracker.md' },
@@ -30,8 +28,15 @@ MACHINE_CHOICES = [
 # Claude Code plugins installed for this user only (never into a repo).
 CLAUDE_PLUGINS = %w[mattpocock-skills@claude-plugins-official].freeze
 
-# Notes that span projects. Claude may read and write here from any repo.
-DOCS_DIR = 'Code/docs'
+# The private Me repo: how I work on every machine, and the coordinator
+# playbook. It is cloned to ME_REPO and linked as a whole folder, since
+# ~/.claude/me holds no runtime state. Everything refers to its files through
+# ~/.claude/me, never the clone path. Until it is cloned, the link points at
+# ME_MISSING, a stub that says so.
+ME_REPO = 'Code/me'
+ME_REMOTE = 'git@github.com:rileybracken/me.git'
+ME_LINKS = { '.' => '.claude/me' }.freeze
+ME_MISSING = 'claude/me-missing'
 
 REPO = File.expand_path(__dir__)
 
@@ -73,8 +78,8 @@ task :install do
 
   create_gitconfig_local
   MACHINE_CHOICES.each { |choice| choose_for_machine(**choice) }
+  set_up_me
   install_claude_plugins
-  set_up_docs_dir
   FileUtils.mkdir_p(File.join(Dir.home, '.tmp'))
 end
 
@@ -102,6 +107,67 @@ def choose_for_machine(prompt:, dir:, link:)
   link_file(File.join(REPO, dir, "#{choice}.md"), target)
 end
 
+def set_up_me
+  repo = File.join(Dir.home, ME_REPO)
+  unless File.directory?(repo)
+    print "clone the private Me repo to ~/#{ME_REPO}? [yn] "
+    if $stdin.gets.to_s.chomp == 'y'
+      puts "couldn't clone #{ME_REMOTE}" unless system('git', 'clone', ME_REMOTE, repo)
+    end
+  end
+
+  ME_LINKS.each do |file, home_path|
+    real = File.expand_path(file, repo)
+    stub = File.expand_path(file, File.join(REPO, ME_MISSING))
+    # A clone without CLAUDE.md (an unmerged first PR) also gets the stub.
+    source = File.exist?(File.join(repo, 'CLAUDE.md')) ? real : stub
+    target = File.join(Dir.home, home_path)
+    name = "~/#{home_path}"
+
+    if File.symlink?(target)
+      dest = File.readlink(target)
+      if dest == source
+        puts "#{name} is already linked"
+        next
+      end
+      unless [REPO, repo].any? { |dir| dest == dir || dest.start_with?("#{dir}/") }
+        puts "#{name} links somewhere else; leaving it alone"
+        next
+      end
+      File.delete(target)
+    elsif File.exist?(target)
+      puts "#{name} is a real file or folder; leaving it alone"
+      next
+    end
+
+    FileUtils.mkdir_p(File.dirname(target))
+    link_file(source, target)
+    puts "#{name} is the stub; clone ~/#{ME_REPO} and run rake install again" if source == stub
+  end
+
+  link_me_skills
+end
+
+# Claude finds skills only under ~/.claude/skills/<name>/, so each skill in
+# the Me repo is linked file by file, through ~/.claude/me.
+def link_me_skills
+  me = File.join(Dir.home, ME_LINKS['.'])
+  Dir.glob(File.join(me, 'skills', '*', 'SKILL.md')).sort.each do |source|
+    skill = File.basename(File.dirname(source))
+    target = File.join(Dir.home, '.claude', 'skills', skill, 'SKILL.md')
+    name = "~/.claude/skills/#{skill}/SKILL.md"
+
+    if File.symlink?(target) && File.readlink(target) == source
+      puts "#{name} is already linked"
+    elsif File.exist?(target) || File.symlink?(target)
+      puts "#{name} already exists; leaving it alone"
+    else
+      FileUtils.mkdir_p(File.dirname(target))
+      link_file(source, target)
+    end
+  end
+end
+
 def install_claude_plugins
   unless system('command -v claude >/dev/null 2>&1')
     puts 'skipping Claude Code plugins; install Claude Code first'
@@ -117,28 +183,6 @@ def install_claude_plugins
       system('claude', 'plugin', 'install', plugin, '--scope', 'user')
     end
   end
-end
-
-# Creates the docs folder and lets Claude use it from any project, by adding
-# it to permissions.additionalDirectories in the untracked settings.json.
-def set_up_docs_dir
-  docs = File.join(Dir.home, DOCS_DIR)
-  FileUtils.mkdir_p(docs)
-
-  path = File.join(Dir.home, '.claude', 'settings.json')
-  settings = File.exist?(path) ? JSON.parse(File.read(path)) : {}
-  dirs = ((settings['permissions'] ||= {})['additionalDirectories'] ||= [])
-  if dirs.include?(docs)
-    puts "~/#{DOCS_DIR} is already allowed in ~/.claude/settings.json"
-    return
-  end
-
-  dirs << docs
-  FileUtils.mkdir_p(File.dirname(path))
-  File.write(path, "#{JSON.pretty_generate(settings)}\n")
-  puts "allowed ~/#{DOCS_DIR} in ~/.claude/settings.json"
-rescue JSON::ParserError
-  puts "skipping ~/.claude/settings.json; it isn't valid JSON"
 end
 
 # Machine-specific git settings (name, email) that stay out of the repo.
@@ -163,19 +207,27 @@ end
 
 desc "remove links in the home directory that point into this repo but aren't in DOTFILES"
 task :clean do
-  keep = (DOTFILES.values + MACHINE_CHOICES.map { |choice| choice[:link] }).map { |home_path| File.join(Dir.home, home_path) }
+  home_paths = DOTFILES.values + MACHINE_CHOICES.map { |choice| choice[:link] } + ME_LINKS.values
+  keep = home_paths.map { |home_path| File.join(Dir.home, home_path) }
+  skills = File.join(Dir.home, '.claude', 'skills')
+  # Skill links sit one folder down, so a renamed skill's old folder is checked too.
   candidates = Dir.glob(File.join(Dir.home, '.*')) +
-               keep.map { |path| File.dirname(path) }.uniq.flat_map { |dir| Dir.glob(File.join(dir, '*')) }
+               keep.map { |path| File.dirname(path) }.uniq.flat_map { |dir| Dir.glob(File.join(dir, '*')) } +
+               Dir.glob(File.join(skills, '*', '*'))
 
   candidates.uniq.each do |path|
     next unless File.symlink?(path)
     next if keep.include?(path)
 
     dest = File.readlink(path)
-    next unless dest == REPO || dest.start_with?("#{REPO}/")
+    # A Me skill link is stale once its skill leaves the Me repo.
+    me_skill = dest.start_with?(File.join(Dir.home, ME_LINKS['.'], 'skills') + '/') && !File.exist?(path)
+    next unless dest == REPO || dest.start_with?("#{REPO}/") || me_skill
 
     puts "removing #{path.sub(Dir.home, '~')} -> #{dest}"
     File.delete(path)
+    folder = File.dirname(path)
+    Dir.rmdir(folder) if File.dirname(folder) == skills && Dir.empty?(folder)
   end
 end
 

@@ -1,0 +1,1 @@
+The coordinator playbook isn't installed on this machine, because the private `me` repo isn't cloned. Tell the user at the start of the session that this coordinator is running without its playbook, and that `rake install` in `~/Code/dotfiles` clones the repo and links it.
